@@ -1,0 +1,6 @@
+langgraph>=0.2
+langchain-groq>=0.2
+langchain-ollama>=0.2
+python-dotenv>=1.0
+pydantic>=2.7
+pillow>=10.0

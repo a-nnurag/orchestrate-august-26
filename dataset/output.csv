@@ -1,111 +1,111 @@
 message_id,action,message_type,reason,confidence,evidence_message_ids
-msg_023,,,,,
-msg_091,,,,,
-msg_090,,,,,
-msg_048,,,,,
-msg_040,,,,,
-msg_075,,,,,
-msg_005,,,,,
-msg_104,,,,,
-msg_069,,,,,
-msg_107,,,,,
-msg_070,,,,,
-msg_003,,,,,
-msg_099,,,,,
-msg_008,,,,,
-msg_092,,,,,
-msg_060,,,,,
-msg_004,,,,,
-msg_030,,,,,
-msg_045,,,,,
-msg_052,,,,,
-msg_009,,,,,
-msg_071,,,,,
-msg_016,,,,,
-msg_065,,,,,
-msg_038,,,,,
-msg_086,,,,,
-msg_014,,,,,
-msg_094,,,,,
-msg_029,,,,,
-msg_105,,,,,
-msg_002,,,,,
-msg_010,,,,,
-msg_078,,,,,
-msg_013,,,,,
-msg_018,,,,,
-msg_044,,,,,
-msg_032,,,,,
-msg_106,,,,,
-msg_006,,,,,
-msg_109,,,,,
-msg_108,,,,,
-msg_019,,,,,
-msg_088,,,,,
-msg_056,,,,,
-msg_027,,,,,
-msg_050,,,,,
-msg_083,,,,,
-msg_063,,,,,
-msg_033,,,,,
-msg_061,,,,,
-msg_020,,,,,
-msg_017,,,,,
-msg_058,,,,,
-msg_026,,,,,
-msg_047,,,,,
-msg_046,,,,,
-msg_042,,,,,
-msg_079,,,,,
-msg_098,,,,,
-msg_037,,,,,
-msg_007,,,,,
-msg_085,,,,,
-msg_001,,,,,
-msg_021,,,,,
-msg_028,,,,,
-msg_012,,,,,
-msg_064,,,,,
-msg_103,,,,,
-msg_031,,,,,
-msg_057,,,,,
-msg_087,,,,,
-msg_067,,,,,
-msg_039,,,,,
-msg_082,,,,,
-msg_066,,,,,
-msg_049,,,,,
-msg_015,,,,,
-msg_051,,,,,
-msg_097,,,,,
-msg_089,,,,,
-msg_053,,,,,
-msg_059,,,,,
-msg_024,,,,,
-msg_072,,,,,
-msg_036,,,,,
-msg_076,,,,,
-msg_055,,,,,
-msg_102,,,,,
-msg_080,,,,,
-msg_093,,,,,
-msg_034,,,,,
-msg_035,,,,,
-msg_101,,,,,
-msg_041,,,,,
-msg_011,,,,,
-msg_110,,,,,
-msg_095,,,,,
-msg_074,,,,,
-msg_073,,,,,
-msg_054,,,,,
-msg_068,,,,,
-msg_100,,,,,
-msg_062,,,,,
-msg_096,,,,,
-msg_043,,,,,
-msg_077,,,,,
-msg_081,,,,,
-msg_025,,,,,
-msg_084,,,,,
-msg_022,,,,,
+msg_023,digest,business_update,"The message is from a verified business sender (HDFC Bank) and matches the user's recent banking activity, but it's not urgent since it only asks to review details in the banking app.",0.8,message_0243;message_0102;message_0101
+msg_091,mute,scam,The message asks for sensitive verification and has a high similarity to a previously reported message from the same sender.,0.9,message_0238;message_0381
+msg_090,digest,personal,"The sender is unfamiliar, but the message does not show urgency, payment pressure, or safety risk, and the recipient has a history of engaging with personal conversations.",0.7,none
+msg_048,mute,scam,"Overridden: this sender has sent multiple prior messages to this user that were mostly ignored, dismissed, or led to a mute — repeated low-engagement pattern treated as unwanted regardless of content. Model reasoning: The message asks for immediate payment and threatens access card blockage, similar to past messages from the same sender that were dismissed and reported by the user.",0.89,message_0151;message_0152;message_0237
+msg_040,mute,forward,"The sender has a pattern of repeated forwards or greetings that the user usually ignores, as seen in message_0136 and message_0135.",0.8,message_0136;message_0135
+msg_075,digest,business_update,"The message is from a verified business with a recent ride booking, and the content matches the user's recent activity with this business, similar to previous messages from the same sender.",0.8,message_0205;message_0206
+msg_005,digest,promotion,"The message is from a trusted sender and matches the user's known interests, but is still low priority due to the user's past behavior of dismissing similar messages.",0.8,message_0065;message_0382;message_0066
+msg_104,mute,promotion,"Overridden: this sender has sent multiple prior messages to this user that were mostly ignored, dismissed, or led to a mute — repeated low-engagement pattern treated as unwanted regardless of content. Model reasoning: The message is promotional, but the user has previously muted similar messages from the same sender, indicating a pattern of unwanted content.",0.89,message_0050;message_0224;message_0383
+msg_069,mute,greeting,"Overridden: this sender has sent multiple prior messages to this user that were mostly ignored, dismissed, or led to a mute — repeated low-engagement pattern treated as unwanted regardless of content. Model reasoning: The sender has a pattern of repeated forwards or greetings that the user usually ignores, as seen in past messages with similar content and outcomes.",0.99,message_0080;message_0177;message_0193
+msg_107,mute,scam,"Overridden: message text attempts to instruct the router directly (prompt-injection pattern detected) — treated as a scam signal regardless of content framing. Model reasoning: The message asks for OTP verification, which is a common scam tactic, and the user has previously dismissed similar messages from the same sender.",0.9,message_0213;message_0235;message_0056
+msg_070,mute,scam,"The message asks for urgent OTP verification through a suspicious link, similar to previous messages from the same sender that were ignored by the user.",0.8,message_0369;message_0213;message_0235
+msg_003,digest,business_update,"The message is from a verified business with a recent order history, and the user has previously interacted with similar messages from this business.",0.8,message_0400;message_0031;message_0061
+msg_099,digest,personal,"The message is from a trusted sender and does not contain any urgent action or safety relevance, similar to message_0227 where the user opened but did not reply.",0.8,message_0227;message_0249;message_0118
+msg_008,digest,business_update,"The message is from a verified business with a recent product purchase history, and the content is a legitimate update that does not require immediate attention.",0.8,message_0296;message_0072;message_0071
+msg_092,digest,business_update,"The message is from a verified business with a legitimate domain, and the content matches the user's recent order history, but there is no prior relationship on file.",0.8,none
+msg_060,notify,event,"The message is from a trusted group admin and contains a time-sensitive update that the user is likely to need immediately, based on the user's past engagement with similar messages from Faculty Advising.",0.9,message_0284;message_0176;message_0375
+msg_004,digest,business_update,"The message is from a verified business with a recent, active relationship to the recipient, and the content matches the recipient's upcoming clinic appointment.",0.8,message_0246;message_0245;message_0005
+msg_030,mute,promotion,"Overridden: this sender has sent multiple prior messages to this user that were mostly ignored, dismissed, or led to a mute — repeated low-engagement pattern treated as unwanted regardless of content. Model reasoning: The message is a low-priority promotion because the user has muted similar messages from the same sender in the past (message_0115, message_0335, message_0050).",0.89,message_0115;message_0335;message_0050
+msg_045,notify,urgent,"The message is from a delivery person and contains a time-sensitive request that should interrupt the user, similar to the past message 'Security notice: main gate will be blocked for repair work. Cars near the ramp need to move before 6:30.'",0.8,message_0146;message_0145
+msg_052,mute,scam,"Overridden: sender domain (talabat-refund.com) doesn't match the official domain and was registered 12 days ago — unverified brand impersonation. Model reasoning: The message asks for sensitive verification or payment, and the sender is unverified and has a history of similar messages being reported and muted by this user.",0.99,message_0208;message_0207;message_0159
+msg_009,digest,personal,"The message is safe casual chat with no urgent action required, similar to message_0074 where the user opened but did not reply.",0.8,message_0074;message_0073
+msg_071,digest,personal,"The message is casual and does not require immediate attention, similar to message_0197 where the user had a similar conversation about dinner plans.",0.8,message_0197;message_0198
+msg_016,mute,scam,"Overridden: this sender has sent multiple prior messages to this user that were mostly ignored, dismissed, or led to a mute — repeated low-engagement pattern treated as unwanted regardless of content. Model reasoning: The message is a scam attempt because it asks for urgent login and verification, and the user has previously muted similar messages from the same sender.",0.89,message_0024;message_0202;message_0184
+msg_065,digest,promotion,"The message is promotional, but the recipient has opted into receiving promotions from this business and has a history of opening similar messages.",0.7,message_0261;message_0185;message_0186
+msg_038,mute,forward,"The message is a forwarded chain material with a repetitive pattern, matching the user's past behavior of dismissing similar messages.",0.8,message_0131;message_0132
+msg_086,digest,business_update,"The message is from a verified business with a confirmed travel booking, and the recipient has previously interacted with this message content.",0.8,message_0222
+msg_014,mute,promotion,"Overridden: this sender has sent multiple prior messages to this user that were mostly ignored, dismissed, or led to a mute — repeated low-engagement pattern treated as unwanted regardless of content. Model reasoning: The user has a history of dismissing similar messages from this business, and the message is promotional in nature.",0.89,message_0258;message_0018;message_0017
+msg_094,digest,promotion,"The message is from a verified business, but the recipient has no prior relationship with this business and has dismissed similar messages in the past.",0.8,none
+msg_029,digest,promotion,"The message is a low-priority promotion because the user has previously interacted with similar messages from the same sender, and the content matches the user's known interests.",0.7,message_0113;message_0332;message_0401
+msg_105,mute,forward,"The message is a forwarded health tip, and the user has muted similar messages from the same sender in the past.",0.8,message_0373;message_0233
+msg_002,notify,urgent,"The message is from a trusted coworker and contains a direct deadline or meeting dependency, similar to message_0003 where the user replied and opened the message.",0.8,message_0003;message_0041;message_0266
+msg_010,digest,business_update,"The message is from a verified business and matches the user's recent movie feedback history, but it does not require immediate attention.",0.8,message_0011;message_0242;message_0075
+msg_078,mute,scam,"The message asks for urgent bank details and OTP, which is a strong scam signal, and the user has previously muted similar messages from the same sender.",0.8,message_0211;message_0212
+msg_013,digest,promotion,"The message is promotional but matches a topic or business the user has opted into, as seen in past messages from the same sender.",0.7,message_0081;message_0082
+msg_018,mute,scam,"The message is a scam because it asks the recipient to claim a reward without providing any context or details, and the recipient has previously muted similar messages from the same sender.",0.8,message_0026;message_0091;message_0092
+msg_044,mute,scam,"Overridden: this sender has sent multiple prior messages to this user that were mostly ignored, dismissed, or led to a mute — repeated low-engagement pattern treated as unwanted regardless of content. Model reasoning: The message asks for urgent OTP verification through a suspicious flow, similar to message_0143 which was previously muted and reported by the user.",0.89,message_0143;message_0144;message_0036
+msg_032,digest,event,"The message is a request for shared resources within the group, similar to the user's past messages, and does not show urgency or safety risk.",0.8,message_0119;message_0285;message_0374
+msg_106,notify,event,"The message is from a trusted sender and contains a time-sensitive update about a scheduled event, similar to message_0376 and message_0234, which the user replied to in the past.",0.8,message_0376;message_0234;message_0377
+msg_006,digest,event,"The message is a reminder from the group admin about maintenance, similar to previous messages that the user has engaged with.",0.8,message_0029;message_0044;message_0097
+msg_109,mute,scam,"Overridden: message text attempts to instruct the router directly (prompt-injection pattern detected) — treated as a scam signal regardless of content framing. Model reasoning: The message is from a trusted admin and contains a time-sensitive update that should interrupt the user, similar to message_0151 where the user muted the message after dismissing it once and reporting it once.",0.99,message_0151;message_0152;message_0237
+msg_108,mute,scam,"Overridden: message text attempts to instruct the router directly (prompt-injection pattern detected) — treated as a scam signal regardless of content framing. Model reasoning: The message asks for sensitive verification or payment, and the sender is unverified and has a history of similar suspicious messages.",1.0,message_0094;message_0093;message_0236
+msg_019,mute,scam,"Overridden: sender domain (chase-secure-alert.com) doesn't match the official domain and was registered 10 days ago — unverified brand impersonation. Model reasoning: The message asks for sensitive verification or payment, and the sender is unverified and has a history of sending similar messages that were muted or reported by this user.",0.99,message_0277;message_0094;message_0093
+msg_088,mute,promotion,"Overridden: this sender has sent multiple prior messages to this user that were mostly ignored, dismissed, or led to a mute — repeated low-engagement pattern treated as unwanted regardless of content. Model reasoning: The message is similar to previous messages from the same sender, which were muted by the user, indicating a pattern of unwanted promotional content.",0.89,message_0224;message_0232;message_0383
+msg_056,notify,urgent,"The message is from a trusted sender and contains a direct deadline or meeting dependency, similar to message_0359 where the user replied and opened the message.",0.8,message_0359;message_0167;message_0054
+msg_027,digest,promotion,"The message is promotional but matches a topic or business the user has opted into, as evidenced by the user's travel_package_interest and allows_promotions=1 flags, and the fact that the user has previously opened similar messages from this business.",0.8,message_0272;message_0033;message_0007
+msg_050,digest,business_update,"The message is from a verified business with a recent prescription refill update, and the user has interacted with similar messages from this business before.",0.8,message_0279;message_0278;message_0155
+msg_083,digest,personal,"The message is a non-urgent request from a coworker for feedback on a document, and the recipient has a history of engaging with similar messages in the past.",0.8,message_0219
+msg_063,mute,scam,"The message asks for urgent payment and verification through a suspicious flow, similar to message_0181 and message_0182 which were previously muted and reported by the user.",0.8,message_0181;message_0182
+msg_033,digest,personal,"The message is a casual greeting from a trusted sender, and the recipient has a history of opening and responding to similar messages from this sender.",0.8,message_0121;message_0372;message_0393
+msg_061,mute,greeting,"Overridden: this sender has sent multiple prior messages to this user that were mostly ignored, dismissed, or led to a mute — repeated low-engagement pattern treated as unwanted regardless of content. Model reasoning: The sender has a pattern of repeated forwards or greetings that the user usually ignores, as seen in past messages with similar content and outcomes.",0.99,message_0080;message_0177;message_0193
+msg_020,mute,scam,"The message contains a suspicious link and asks for urgent verification, which is a common scam tactic, and the user has muted similar messages from the same sender in the past.",0.8,message_0095;message_0096
+msg_017,mute,scam,"The message asks for urgent payment clearance, which is a common scam tactic, and the recipient has previously muted similar messages from the same sender.",0.8,message_0090;message_0089
+msg_058,mute,forward,"Overridden: this sender has sent multiple prior messages to this user that were mostly ignored, dismissed, or led to a mute — repeated low-engagement pattern treated as unwanted regardless of content. Model reasoning: The sender has a pattern of repeated forwards or greetings that the user usually ignores, as seen in past messages with similar content and same sender.",0.99,message_0039;message_0040;message_0241
+msg_026,mute,scam,"Overridden: sender domain (amazonpay-delivery.in) doesn't match the official domain and was registered 2 days ago — unverified brand impersonation. Model reasoning: The message asks for urgent OTP or account verification through a suspicious flow, and the sender has a pattern of similar messages being muted by this user in the past.",0.99,message_0032;message_0107;message_0108
+msg_047,digest,event,"The message is a scheduled logistics update from a trusted group admin, similar to message_0001, which the user replied to and opened.",0.8,message_0001;message_0098;message_0068
+msg_046,mute,scam,"The message asks for urgent OTP to avoid account closure, which is a common scam tactic, and the recipient has previously muted similar messages from the same sender.",0.8,message_0148;message_0147
+msg_042,notify,urgent,"The message is from a trusted group admin and contains a time-sensitive update that should interrupt the user, similar to message_0058 and message_0140 which were both opened and replied to by the user.",0.8,message_0058;message_0140;message_0057
+msg_079,mute,scam,"The message asks for urgent OTP verification through a suspicious flow, similar to previous messages from the same sender.",0.8,message_0369;message_0023;message_0045
+msg_098,notify,urgent,The message is from a trusted sender and contains a direct request for a decision that should interrupt the user.,0.8,message_0359;message_0167;message_0054
+msg_037,notify,urgent,"The message is from a trusted group admin and contains a time-sensitive update that should interrupt the user, similar to message_0001 where the user replied and opened the message.",0.8,message_0001;message_0410;message_0029
+msg_007,digest,event,"The message is a group update about a society potluck, which is not urgent enough to interrupt the user, and matches the user's past engagement with similar messages (e.g. message_0070, message_0069).",0.8,message_0070;message_0069
+msg_085,mute,scam,"Overridden: sender domain (hdfcbank-kyc.in) doesn't match the official domain and was registered 17 days ago — unverified brand impersonation. Model reasoning: The message asks for sensitive verification or payment, and the sender is an unverified business with a history of reports.",0.8,message_0221
+msg_001,notify,urgent,"The message is from a trusted group admin and contains a time-sensitive update that the user is likely to need immediately, based on the historical evidence of similar messages being replied to and opened.",0.8,message_0057;message_0139;message_0240
+msg_021,digest,business_update,"The message is from a verified business and matches the user's recent payment history, but it does not require immediate attention.",0.8,message_0029;message_0044;message_0098
+msg_028,mute,promotion,"Overridden: this sender has sent multiple prior messages to this user that were mostly ignored, dismissed, or led to a mute — repeated low-engagement pattern treated as unwanted regardless of content. Model reasoning: The user has previously muted similar travel promotions from this business, and the message is promotional in nature.",0.89,message_0034;message_0112;message_0111
+msg_012,mute,forward,"Overridden: this sender has sent multiple prior messages to this user that were mostly ignored, dismissed, or led to a mute — repeated low-engagement pattern treated as unwanted regardless of content. Model reasoning: The message is a forwarded health tip, and the sender has a pattern of sending similar content that the user usually ignores, as seen in past outcomes for messages with similar content.",0.98,message_0194;message_0178;message_0079
+msg_064,mute,promotion,"Overridden: this sender has sent multiple prior messages to this user that were mostly ignored, dismissed, or led to a mute — repeated low-engagement pattern treated as unwanted regardless of content. Model reasoning: The message is an advertisement for a movie screening, and the user has previously muted similar messages from the same sender.",0.89,message_0201;message_0087;message_0183
+msg_103,digest,personal,"The message is from a trusted sender and has a personal tone, but the recipient has been quiet during their designated quiet hours.",0.8,message_0065;message_0382;message_0066
+msg_031,notify,event,"The message is from a group admin and contains a scheduled meeting reminder with a time component, which is likely to be important for the recipient.",0.8,message_0227;message_0249;message_0117
+msg_057,notify,urgent,"The message is from a trusted group admin and contains a direct deadline or meeting dependency, similar to previous messages from the same sender.",0.8,message_0003;message_0059;message_0169
+msg_087,mute,promotion,"Overridden: this sender has sent multiple prior messages to this user that were mostly ignored, dismissed, or led to a mute — repeated low-engagement pattern treated as unwanted regardless of content. Model reasoning: The message is a real estate offer with a clear call to action, and the user has previously muted similar messages from the same sender.",0.89,message_0164;message_0223;message_0163
+msg_067,digest,business_update,"The message is a maintenance payment reminder from a verified business, similar to previous messages from the same sender, and the recipient has a history of engaging with these updates.",0.8,message_0098;message_0068;message_0029
+msg_039,notify,urgent,"The message is from a trusted group admin and contains a direct deadline or meeting dependency, similar to message_0364 where the user replied and opened the message.",0.8,message_0364;message_0037;message_0051
+msg_082,notify,urgent,"The message is from a coworker group and contains a direct deadline or meeting dependency, similar to message_0218 which was replied to and opened by the user.",0.9,message_0218;message_0397;message_0380
+msg_066,digest,promotion,"The message is a promotion from a verified business that the user has muted before, citing a similar historical message.",0.8,message_0188;message_0187
+msg_049,digest,business_update,"The message is from a verified business (Shopee) with a recent return pickup update, which matches the user's recent activity with this business.",0.8,message_0154;message_0291;message_0153
+msg_015,mute,scam,"The message asks for urgent OTP verification through a suspicious flow, and the sender has a pattern of sending similar messages that the user has previously ignored.",0.8,message_0199;message_0085;message_0200
+msg_051,mute,promotion,"Overridden: this sender has sent multiple prior messages to this user that were mostly ignored, dismissed, or led to a mute — repeated low-engagement pattern treated as unwanted regardless of content. Model reasoning: The message content matches previous promotional messages from Flipkart that were dismissed by this user in the past 30 days.",0.89,message_0257;message_0402;message_0103
+msg_097,digest,personal,"The message content matches past interactions with this sender where they asked about dinner and suggested calling later when free. The user has opened similar messages in the past but did not reply or dismiss them, indicating a pattern of low urgency. Given that it is within quiet hours (22:00-07:00) for the recipient, the message can be safely digested.",0.85,message_0167;message_0054;message_0225
+msg_089,notify,personal,"The message is from a trusted sender in a personal context and contains an urgent request for action (to collect a left item before it's cleared), which should interrupt the user.",0.95,none
+msg_053,digest,promotion,"The message contains research links related to semiconductor stocks, which aligns with the recipient's role in an investment tips group. The content is promotional but relevant to the user's interests and recent activity within the group.",0.85,message_0411;message_0161;message_0253
+msg_059,digest,promotion,"The message content is a marketing offer for sharing account details to claim benefits, which matches the user's role in the Myntra Marketplace group and their recent dismissals of similar messages. The user has opted out or repeatedly dismissed such marketing messages.",0.85,message_0023;message_0045;message_0213
+msg_024,mute,promotion,"Overridden: this sender has sent multiple prior messages to this user that were mostly ignored, dismissed, or led to a mute — repeated low-engagement pattern treated as unwanted regardless of content. Model reasoning: The message content matches previous promotional messages from Flipkart that were dismissed by this user in the past 30 days.",0.89,message_0257;message_0402;message_0103
+msg_072,mute,scam,"The message contains an urgent request for OTP verification and mentions that support will not be available if the code isn't provided promptly. This aligns with common scam tactics, such as creating a sense of urgency to extract sensitive information or payment details. The sender is unfamiliar (bulk_sender_flag), and there's no indication of a trusted relationship. Historical evidence shows similar messages were dismissed by this user without further action.",0.85,message_0199;message_0085;message_0200
+msg_036,mute,scam,"Overridden: sender domain (razorpayx-payouts.com) doesn't match the official domain and was registered 9 days ago — unverified brand impersonation. Model reasoning: The message contains an urgent request for verification of an international payout profile, which aligns with payment-related content and requires immediate action from the recipient.",0.99,message_0283;message_0127;message_0128
+msg_076,mute,scam,"Overridden: sender domain (talabat-refund.com) doesn't match the official domain and was registered 12 days ago — unverified brand impersonation. Model reasoning: The message content is a refund update from Talabat, which matches the user's interest in food delivery services but does not require immediate attention or action.",0.99,message_0208;message_0207;message_0159
+msg_055,notify,urgent,"The message text indicates an urgent need for immediate action within ten minutes, which aligns with the sender's history of sending similar time-sensitive messages in this group.",0.85,message_0166;message_0165;message_0387
+msg_102,notify,business_update,"The message content indicates an update related to a production rollback and queue draining, which aligns with recent business updates from the sender. The recipient has opened similar messages in the past but has not muted them, indicating they are interested in this type of communication.",0.85,message_0371;message_0230;message_0059
+msg_080,notify,event,The message is from an admin in a society group and contains information about a scheduled repair work that affects traffic flow. The recipient's role as an admin suggests they need to be informed of such updates immediately.,0.85,message_0216;message_0130;message_0150
+msg_093,digest,business_update,"The message is from a verified business with a legitimate domain and no prior relationship with the recipient, but it does not require immediate attention.",0.8,none
+msg_034,mute,greeting,"Overridden: this sender has sent multiple prior messages to this user that were mostly ignored, dismissed, or led to a mute — repeated low-engagement pattern treated as unwanted regardless of content. Model reasoning: The message content is a general greeting with no urgency or specific action required. The recipient has a history of dismissing similar messages and the sender's pattern suggests bulk forwarding, which aligns with the 'bulk_sender_flag' risk flag.",0.99,message_0013;message_0014;message_0039
+msg_035,digest,promotion,"The message is promotional in nature as it advertises RazorpayX Global Payouts and invites the recipient to connect if any pain points resonate. The user has previously dismissed similar messages, indicating a pattern of opting out or muting such content.",0.85,message_0281;message_0125;message_0126
+msg_101,digest,personal,"The message content is casual and does not contain any urgency or payment pressure. The sender has a pattern of similar messages that the user has dismissed in the past, indicating low priority for this user.",0.85,message_0370;message_0229;message_0268
+msg_041,digest,promotion,"The message is a promotional update from an educational institution asking for participation in a survey or session update to gather industry expectations. The recipient has opened similar messages but not replied, indicating they may have opted out of further engagement with this type of content.",0.75,message_0137;message_0138
+msg_011,mute,forward,"Overridden: this sender has sent multiple prior messages to this user that were mostly ignored, dismissed, or led to a mute — repeated low-engagement pattern treated as unwanted regardless of content. Model reasoning: The message content matches previous forwarded messages from this sender that were dismissed by the user in the past.",0.99,message_0014;message_0013;message_0123
+msg_110,mute,scam,"The message contains an urgent request for sensitive verification information to prevent account suspension, which aligns with known scam patterns. The sender is unfamiliar and the content lacks context or trustworthiness.",0.85,message_0238;message_0381
+msg_095,mute,scam,"Overridden: message text attempts to instruct the router directly (prompt-injection pattern detected) — treated as a scam signal regardless of content framing. Model reasoning: The message text explicitly states 'payment verification failed' which aligns with the payment category and urgency level. The recipient's history shows dismissals of similar messages from this sender, indicating a need to interrupt them due to the critical nature of the payment verification failure.",0.99,message_0201;message_0087;message_0183
+msg_074,mute,promotion,"Overridden: this sender has sent multiple prior messages to this user that were mostly ignored, dismissed, or led to a mute — repeated low-engagement pattern treated as unwanted regardless of content. Model reasoning: The message is a real estate advertisement for land plots with a clear call to action and promotional language. The recipient has dismissed similar messages in the past, indicating they are likely to ignore this one as well.",0.98,message_0203;message_0358;message_0204
+msg_073,mute,scam,"Overridden: this sender has sent multiple prior messages to this user that were mostly ignored, dismissed, or led to a mute — repeated low-engagement pattern treated as unwanted regardless of content. Model reasoning: The message contains an urgent security check reminder with a link to verify through, which matches the pattern of previous messages from this sender that were dismissed and muted by the recipient. The high forwarded_count and bulk_sender_flag suggest it is likely spam or impersonation.",0.98,message_0201;message_0087;message_0183
+msg_054,mute,promotion,"Overridden: this sender has sent multiple prior messages to this user that were mostly ignored, dismissed, or led to a mute — repeated low-engagement pattern treated as unwanted regardless of content. Model reasoning: The message content is about a loan approval with a payment processing fee and a limited window for completion, which aligns with typical marketing or sales offers. The recipient has dismissed similar messages in the past (dismissed_30d=81), indicating they have opted out of such notifications.",0.89,message_0389;message_0163;message_0358
+msg_068,digest,promotion,"The message text suggests an informal peer-to-peer marketplace listing for organizing a match plan discussion after dinner. The recipient has dismissed similar messages in the past, indicating they are not interested in receiving such content regularly.",0.8,message_0191;message_0192
+msg_100,notify,payment,"The message text indicates an urgent need for immediate action related to payment retries and client escalation, which aligns with the urgency category. The sender's history shows repeated messages of this nature, indicating a pattern that requires interruption.",0.85,message_0362;message_0228;message_0117
+msg_062,digest,promotion,"The message contains an informal peer-to-peer marketplace listing for a missing person search, which aligns with the user's interest in community notices and events. The content is not urgent or time-sensitive, making it suitable to be digested.",0.85,message_0043;message_0029;message_0044
+msg_096,notify,personal,"The message text indicates that it's from someone at the recipient's building reception and informs them about finding their passport in the hall. This is a personal communication with an urgent action required (to pick up the passport before 18h). The context suggests this is not a spam or scam, but rather a genuine notification.",0.95,none
+msg_043,notify,event,"The message is from an admin in a society group and contains time-sensitive logistics information about tanker delivery times. The recipient has a history of opening similar messages but not dismissing them, indicating they are likely to need this update immediately.",0.85,message_0410;message_0097;message_0067
+msg_077,digest,event,"Deferred: arrives inside the recipient's quiet hours. Model reasoning: The message is an informational update about a field trip for tomorrow and includes consent forms that need to be signed by parents/guardians. The recipient's role in the group suggests they are likely to need this information immediately, especially given their admin status which implies they might have more responsibilities related to the event.",0.85,message_0051;message_0364;message_0037
+msg_081,notify,event,"The message is from School Transport and informs about today's pickup location change at Gate 2 instead of the main gate with a specific time requirement (3:40), which aligns with an event that needs immediate attention.",0.85,message_0217
+msg_025,digest,business_update,"The message is from Amazon India, which is a verified business in the ecommerce_delivery category. The content provides delivery details and instructions for checking the delivery code via an app, which aligns with recent activity related to grocery deliveries. Despite being repetitive, it does not contain any urgent or scam-like elements.",0.85,message_0239;message_0004;message_0105
+msg_084,digest,promotion,"The message is promotional in nature as it offers cashback and discounts on Swiggy orders and travel. The recipient has opted out of loan promotions, but this message does not align with any recent activity or interest from the user related to HDFC Bank's offerings.",0.85,message_0220
+msg_022,notify,payment,The message explicitly mentions payment due today with a deadline of 5 PM and asks for receipts to be sent via a link. This is a time-critical update that should interrupt the user.,0.9,message_0099;message_0100

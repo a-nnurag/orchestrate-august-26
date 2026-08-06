@@ -1,30 +1,62 @@
-# HackerRank Orchestrate
+# HackerRank Orchestrate — Message Notification Router
 
-Starter repository for the **HackerRank Orchestrate** 24-hour hackathon.
+A personalized WhatsApp message router built for the **HackerRank Orchestrate** 24-hour hackathon. For every
+incoming message — text, image poster/screenshot, or voice note — it decides whether the receiving user should
+be interrupted now (`notify`), see it later in a digest (`digest`), or never see it (`mute`), and it does this
+per-user, not per-message: the same content can be `notify` for one recipient and `mute` for another depending on
+their history with the sender, group, or business.
 
-## Message Notification Router
+Full challenge spec (input/output schema, allowed values, evaluation criteria) is in
+[`problem_statement.md`](./problem_statement.md).
 
-Build an AI-powered system for WhatsApp that decides which messages deserve immediate attention, which should wait, and which should be muted.
+## What's implemented
 
-The system must reason over multimodal messages, including text messages, image posters/screenshots, and voice notes.
+A LangGraph pipeline (`code/`) that combines a deterministic risk/evidence layer with a multi-vendor LLM layer:
 
-WhatsApp is noisy. A user can receive family chats, society notices, school updates, co-worker messages, business account promotions, image posters, voice notes, and scams in the same message stream. Treating every message the same creates two bad outcomes: important messages get missed, and unwanted or risky messages interrupt the user.
+- **Deterministic checks** (no LLM) — same-sender/same-business historical evidence retrieval, business
+  impersonation detection, prompt-injection detection (the dataset contains real injection-wrapped scam payloads),
+  bulk-sender spam patterns, and quiet-hours enforcement. Several of these force a hard override on the final
+  decision regardless of what the LLM concludes.
+- **LLM layer** — local Ollama (`qwen2.5vl:7b`) as the primary text classifier and image describer, with a Groq
+  (`llama-3.3-70b` → `llama-3.1-8b`) fallback chain for classification and Groq Whisper for voice transcription
+  (with hallucination-segment filtering).
+- **Confidence** is computed, not self-reported: a Wilson-lower-bound backtest of each risk flag against real
+  historical outcomes in `message_history.csv` / `message_events.csv`, log-odds combined when multiple flags
+  co-fire.
 
-Read [`problem_statement.md`](./problem_statement.md) for the full task spec, input/output schema, allowed values, and submission format.
-
----
+See [`code/README.md`](./code/README.md) for the full architecture, setup, run, and evaluation instructions, and
+[`learning.md`](./learning.md) for the write-up of every real issue hit during development (Whisper hallucination,
+prompt injection found live in the message queue, taxonomy confusion, quota exhaustion, etc.) and how each was
+fixed, with sources.
 
 ## Repository Layout
 
 ```text
 .
 ├── AGENTS.md                         # Rules for AI coding tools + transcript logging
+├── CLAUDE.md                         # Points Claude Code at AGENTS.md
 ├── problem_statement.md              # Full challenge statement
+├── learning.md                       # Development log: issues hit and how they were fixed
 ├── README.md                         # You are here
+├── code/                             # The solution
+│   ├── main.py                       # Entry point — routes messages.csv, writes output.csv
+│   ├── graph.py                      # LangGraph pipeline definition + classify prompt
+│   ├── llm.py                        # Ollama/Groq model calls (classify, describe_image, transcribe_voice)
+│   ├── risk.py                       # Deterministic risk flags + confidence backtesting
+│   ├── evidence.py                   # Historical evidence retrieval (Jaccard similarity)
+│   ├── context.py                    # Loads and joins all dataset/*.csv reference files
+│   ├── fewshot.py                    # Few-shot example bank drawn from sample_messages.csv
+│   ├── state.py                      # LangGraph state schema
+│   ├── evaluation/main.py            # Scores predictions against sample_messages.csv
+│   ├── requirements.txt
+│   ├── .env.example                  # Copy to .env; never commit the real .env
+│   └── README.md                     # Full architecture, setup, and run instructions
+├── code_submission/                  # Packaged copy of code/ for zip submission
+├── code_submission.zip                # Final code zip handed to HackerRank
 └── dataset/
     ├── messages.csv                  # Messages to route
-    ├── output.csv                    # Blank submission template
-    ├── sample_messages.csv           # Solved examples
+    ├── output.csv                    # Final predictions (one row per message_id)
+    ├── sample_messages.csv           # Solved examples (few-shot bank + held-out eval set)
     ├── users.csv                     # User notification behavior
     ├── groups.csv                    # Group metadata
     ├── group_members.csv             # User-group relationships
@@ -40,11 +72,22 @@ Read [`problem_statement.md`](./problem_statement.md) for the full task spec, in
         └── audio/
 ```
 
----
+## Quickstart
 
-## What You Need to Build
+```
+cd code
+pip install -r requirements.txt
+cp .env.example .env          # set GROQ_API_KEY
+ollama pull qwen2.5vl:7b      # local vision + primary classifier model
+python main.py                # writes dataset/output.csv
+```
 
-For every row in `dataset/messages.csv`, produce one row in `output.csv` with:
+Full setup (Groq key, Ollama install/VRAM notes) and evaluation commands are in
+[`code/README.md`](./code/README.md).
+
+## Required output
+
+Every row in `dataset/messages.csv` gets one row in `dataset/output.csv`:
 
 | Column | Meaning |
 |---|---|
@@ -53,58 +96,18 @@ For every row in `dataset/messages.csv`, produce one row in `output.csv` with:
 | `message_type` | Best-fit message category |
 | `reason` | Short human-readable explanation |
 | `confidence` | Number from `0` to `1` |
-| `evidence_message_ids` | Historical message IDs used as evidence; write `none` if there is no useful evidence |
+| `evidence_message_ids` | Historical message IDs used as evidence; `none` if there is no useful evidence |
 
-Your system should make personalized decisions using the provided message, user, group, business, media, and historical interaction data.
-For image and voice-note messages, `images.csv` and `voice_notes.csv` only provide file paths; your system should inspect the media files themselves.
+## Constraints preserved
 
----
-
-## Suggested Workflow
-
-1. Inspect `dataset/sample_messages.csv` to understand the expected output format.
-2. Load `dataset/messages.csv` and all relevant context files.
-3. Build your routing system using any approach: LLMs, retrieval, rules, classifiers, agents, or hybrids.
-4. Write predictions to `output.csv`.
-5. Evaluate your approach on the solved sample rows before submitting.
-
-You may use any language or runtime. Python, JavaScript, and TypeScript are all reasonable choices.
-
----
-
-## Requirements
-
-Your solution must:
-
-- be runnable from the terminal
-- read the provided files from `dataset/`
-- produce a valid `output.csv`
-- include one prediction for every `message_id` in `dataset/messages.csv`
-- not use organizer-only files or hardcoded labels
-
-If you use API keys or secrets, read them from environment variables. Never hardcode secrets in the repo.
-
----
-
-## Evaluation
-
-Your `output.csv` will be compared against hidden ground-truth labels.
-
-The scoring will consider:
-
-- correctness of `action`
-- correctness of `message_type`
-- usefulness and consistency of `reason`
-- whether `evidence_message_ids` point to relevant historical messages
-- reasonable confidence calibration
-
-Strong systems will combine retrieval, structured metadata, behavioral history, safety checks, OCR/ASR handling, and contextual reasoning.
-
----
+- Never uses organizer-only files (anything outside `dataset/`) or hardcoded per-message labels.
+- Deterministic where possible; the LLM is checked and overridden by risk logic on the highest-stakes calls.
+- Secrets are read from environment variables (`code/.env`), never hardcoded.
 
 ## Chat Transcript Logging
 
-This repo includes an [`AGENTS.md`](./AGENTS.md) file for AI coding tools. It asks compatible tools to append conversation summaries to:
+This repo includes an [`AGENTS.md`](./AGENTS.md) file for AI coding tools. It asks compatible tools to append
+conversation summaries to:
 
 | Platform | Path |
 |---|---|
@@ -113,18 +116,16 @@ This repo includes an [`AGENTS.md`](./AGENTS.md) file for AI coding tools. It as
 
 Upload this log as your chat transcript at submission time. Do not paste secrets into the chat.
 
----
-
 ## Submission
 
-Submit the following files as instructed by HackerRank:
-
-1. **Code zip**: full runnable solution, prompts/configs, README, and any evaluation files.
-2. **Predictions CSV**: final `output.csv` for all rows in `dataset/messages.csv`.
+1. **Code zip**: [`code_submission.zip`](./code_submission.zip) — runnable solution, prompts/configs, README, and
+   evaluation files.
+2. **Predictions CSV**: [`dataset/output.csv`](./dataset/output.csv) — final predictions for all rows in
+   `dataset/messages.csv`.
 3. **Chat transcript**: the `log.txt` described above.
 
 Before submitting, confirm:
 
-- `output.csv` has one row per row in `dataset/messages.csv`.
-- `output.csv` has the exact required columns in the exact required order.
-- Your runnable code and setup instructions are included in `code.zip`.
+- `dataset/output.csv` has one row per row in `dataset/messages.csv`.
+- `dataset/output.csv` has the exact required columns in the exact required order.
+- `code_submission.zip` is up to date with the latest `code/` contents.
